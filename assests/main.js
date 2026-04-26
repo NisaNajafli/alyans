@@ -56,11 +56,95 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   });
   t.init();
-  t.slides.length > 4
-    ? e.classList.remove("notNavigation")
-    : e.classList.add("notNavigation");
+  if (e) {
+    t.slides.length > 4
+      ? e.classList.remove("notNavigation")
+      : e.classList.add("notNavigation");
+  }
 });
-document.getElementById("year").textContent = new Date().getFullYear();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const servicesSlider = document.querySelector(".services-swiper");
+  if (!servicesSlider) return;
+
+  new Swiper(".services-swiper", {
+    slidesPerView: 1,
+    spaceBetween: 24,
+    loop: true,
+    breakpoints: {
+      640: {
+        slidesPerView: 1.2,
+      },
+      992: {
+        slidesPerView: 2,
+      },
+      1200: {
+        slidesPerView: 3,
+      },
+    },
+  });
+});
+const yearElement = document.getElementById("year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.getElementById("header");
+  if (!header) return;
+
+  const SCROLL_THRESHOLD = 48;
+  const updateHeaderScroll = () => {
+    if (window.scrollY > SCROLL_THRESHOLD) {
+      header.classList.add("scrolled");
+    } else {
+      header.classList.remove("scrolled");
+    }
+  };
+
+  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
+});
+
+const mainButton = document.getElementById("main-button");
+if (mainButton) {
+  mainButton.addEventListener("click", function () {
+    this.classList.toggle("open");
+  });
+}
+
+const modal = document.querySelector(".modal");
+
+// OPEN
+document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!modal) return;
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+});
+
+// CLOSE
+document.addEventListener("click", (e) => {
+  if (
+    modal &&
+    (e.target.classList.contains("modal-overlay") ||
+      e.target.classList.contains("modal-close"))
+  ) {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+});
+
+// ESC
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal) {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+});
+
 
 let after_width = 90;
 let lastScrollTop = 0;
@@ -92,59 +176,12 @@ window.addEventListener("scroll", () => {
       if (after_width < 90) after_width = 90;
       if (after_width > 100) after_width = 100;
 
-      document.querySelector(".discover_us_bg").style.width = after_width + "%";
+      const discoverBg = document.querySelector(".discover_us_bg");
+      if (discoverBg) {
+        discoverBg.style.width = after_width + "%";
+      }
 
       lastScrollTop = currentScroll;
     }
   });
-});
-
-(function () {
-  const header = document.querySelector("header");
-  if (!header) return;
-  const SCROLL_THRESHOLD = 48;
-  const updateHeaderScroll = () => {
-    header.classList.toggle(
-      "header--scrolled",
-      window.scrollY > SCROLL_THRESHOLD,
-    );
-  };
-  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
-  updateHeaderScroll();
-})();
-
-const mainButton = document.getElementById("main-button");
-if (mainButton) {
-  mainButton.addEventListener("click", function () {
-    this.classList.toggle("open");
-  });
-}
-
-const modal = document.querySelector(".modal");
-
-// OPEN
-document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    modal.classList.add("active");
-    document.body.style.overflow = "hidden";
-  });
-});
-
-// CLOSE
-document.addEventListener("click", (e) => {
-  if (
-    e.target.classList.contains("modal-overlay") ||
-    e.target.classList.contains("modal-close")
-  ) {
-    modal.classList.remove("active");
-    document.body.style.overflow = "";
-  }
-});
-
-// ESC
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    modal.classList.remove("active");
-    document.body.style.overflow = "";
-  }
 });
